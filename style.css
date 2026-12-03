@@ -1,0 +1,221 @@
+:root {
+  --nuit: #2b0f33;
+  --prune: #5a1a52;
+  --rose: #ff7a9c;
+  --champagne: #ffe0b0;
+  --blush: #fff3f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--blush);
+  background: radial-gradient(circle at 50% 20%, var(--prune), var(--nuit) 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+/* ---------- Écrans ---------- */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+.screen.active { display: block; animation: apparition .8s ease both; }
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Typo ---------- */
+h1, h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+}
+h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); color: var(--champagne); }
+h1 .name {
+  display: block;
+  margin-top: .25em;
+  font-size: 1.45em;
+  color: var(--rose);
+}
+h2 { font-size: clamp(1.7rem, 6.5vw, 2.4rem); color: var(--champagne); margin-bottom: 1.75rem; }
+.screen > p { margin: 1.5rem 0 2rem; font-size: 1.1rem; opacity: .9; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: .85rem 2.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--rose);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.btn:focus-visible { outline: 3px solid var(--champagne); outline-offset: 3px; }
+.btn-main { background: var(--rose); color: var(--nuit); }
+.btn-main:hover { transform: scale(1.06); }
+.btn-ghost { background: transparent; color: var(--rose); }
+
+/* Bouton "Continuer" avec sa photo en arrière-plan */
+.btn-photo {
+  min-width: 240px;
+  padding: 1.7rem 2.5rem;
+  color: var(--blush);
+  border-color: var(--champagne);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
+  background:
+    linear-gradient(rgba(43, 15, 51, .4), rgba(43, 15, 51, .4)),
+    url("elle.jpg") center / cover no-repeat;
+}
+.btn-photo:hover { transform: scale(1.06); }
+
+.answers { display: flex; justify-content: center; gap: 1rem; min-height: 4.5rem; }
+#btn-no { position: relative; transition: transform .25s ease; }
+
+/* ---------- Choix des films (affiches) ---------- */
+.cards { display: grid; gap: 1rem; }
+.card {
+  position: relative;
+  font: inherit;
+  text-align: left;
+  color: var(--blush);
+  aspect-ratio: 16 / 9;
+  border: 2px solid rgba(255, 224, 176, .4);
+  border-radius: 18px;
+  padding: 1.1rem 1.3rem;
+  cursor: pointer;
+  display: grid;
+  align-content: end;
+  gap: .15rem;
+  overflow: hidden;
+  background-color: var(--prune);
+  background-image:
+    linear-gradient(to top, rgba(20, 5, 25, .92) 0%, rgba(20, 5, 25, .25) 60%, rgba(20, 5, 25, .1) 100%),
+    var(--cover);
+  background-size: cover;
+  background-position: center;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.card:hover { transform: scale(1.025); border-color: var(--rose); }
+.card:focus-visible { outline: 3px solid var(--champagne); outline-offset: 3px; }
+.card-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--champagne);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+}
+.card-text { font-size: .95rem; opacity: .9; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.card-seen {
+  display: none;
+  position: absolute;
+  top: .9rem;
+  right: 1.1rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--nuit);
+  background: var(--champagne);
+  padding: .2rem .7rem;
+  border-radius: 999px;
+}
+.card.seen { border-color: var(--rose); }
+.card.seen .card-seen { display: block; }
+
+/* Bouton lecture au centre de l'affiche */
+.play {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 3.6rem;
+  height: 3.6rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 243, 246, .22);
+  border: 2px solid var(--blush);
+  backdrop-filter: blur(3px);
+  transition: background .25s ease, transform .25s ease;
+}
+.play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: .7rem 0 .7rem 1.1rem;
+  border-color: transparent transparent transparent var(--blush);
+}
+.card:hover .play { background: var(--rose); transform: translate(-50%, -50%) scale(1.1); }
+
+.btn-final { margin-top: 1.5rem; }
+.btn-final[hidden] { display: none; }
+
+/* ---------- Lecteur vidéo ---------- */
+.film {
+  width: 100%;
+  max-height: 65vh;
+  border-radius: 18px;
+  background: #000;
+  margin-bottom: 1.5rem;
+}
+.signature {
+  margin: 0 0 1.75rem !important;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.8rem !important;
+  color: var(--rose);
+  opacity: 1 !important;
+}
+
+/* ---------- Cœurs flottants ---------- */
+.hearts { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.heart {
+  position: absolute;
+  bottom: -2rem;
+  color: var(--rose);
+  opacity: 0;
+  animation: monter linear forwards;
+}
+@keyframes monter {
+  0%   { transform: translateY(0) rotate(0); opacity: 0; }
+  10%  { opacity: .7; }
+  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+
+/* Explosion de cœurs au clic sur "Oui" */
+.burst {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  animation: eclater 1.2s ease-out forwards;
+}
+@keyframes eclater {
+  from { transform: translate(0, 0) scale(.4); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.active, .heart, .burst { animation: none; }
+  .heart { display: none; }
+}

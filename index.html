@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joyeux anniversaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main>
+    <!-- Écran 1 : après le scan -->
+    <section class="screen active" id="screen-birthday">
+      <h1>Joyeux anniversaire<span class="name">Ma vie</span></h1>
+      <p>J'ai préparé quelque chose pour toi.</p>
+      <button class="btn btn-photo" data-next="screen-question">Continuer</button>
+    </section>
+
+    <!-- Écran 2 : la question oui / non -->
+    <section class="screen" id="screen-question">
+      <h2>Est-ce que tu es prête pour ta surprise ?</h2>
+      <div class="answers">
+        <button class="btn btn-main" id="btn-yes">Oui</button>
+        <button class="btn btn-ghost" id="btn-no">Non</button>
+      </div>
+    </section>
+
+    <!-- Écran 3 : elle choisit sa vidéo -->
+    <section class="screen" id="screen-choice">
+      <h2>Choisis ton film</h2>
+
+      <div class="cards">
+        <!-- Change les titres, les textes et les fichiers ici -->
+        <button class="card" style="--cover: url('photo1.jpg')" data-video="video01.mp4" data-title="Nos souvenirs">
+          <span class="play" aria-hidden="true"></span>
+          <span class="card-seen">Déjà vue</span>
+          <span class="card-title">Nos souvenirs</span>
+          <span class="card-text">Les moments qu'on n'oubliera jamais</span>
+        </button>
+        <button class="card" style="--cover: url('photo2.jpg')" data-video="video2.mp4" data-title="Les moments fort">
+          <span class="play" aria-hidden="true"></span>
+          <span class="card-seen">Déjà vue</span>
+          <span class="card-title">Les moments forts</span>
+          <span class="card-text">Tout ce qui nous a fait éclater de rire</span>
+        </button>
+        <button class="card" style="--cover: url('photo3.jpg')" data-video="video4.mp4" data-title="Nos aventures">
+          <span class="play" aria-hidden="true"></span>
+          <span class="card-seen">Déjà vue</span>
+          <span class="card-title">Nos aventures</span>
+          <span class="card-text"></span>
+        </button>
+      </div>
+
+      <button class="btn btn-photo btn-final" id="btn-final">Ton dernier cadeau</button>
+    </section>
+
+    <!-- Écran 4 : lecteur des 3 vidéos -->
+    <section class="screen" id="screen-player">
+      <h2 id="player-title"></h2>
+      <video class="film" id="player" controls playsinline></video>
+      <button class="btn btn-ghost" id="btn-back">Retour</button>
+    </section>
+
+    <!-- Écran 5 : la vidéo finale -->
+    <section class="screen" id="screen-final">
+      <h2>Un message rien que pour toi</h2>
+      <video class="film" id="final-video" controls playsinline poster="elle.jpg">
+        <source src="video5.mp4" type="video/mp4">
+        Ton navigateur ne peut pas lire cette vidéo.
+      </video>
+      <p class="signature">Je t'aime.</p>
+      <button class="btn btn-ghost" id="btn-back-final">Revoir les autres vidéos</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
